@@ -131,6 +131,11 @@ func ConvertResponse(response handler.Response) string {
 		responseBuilder.WriteString(response.Message)
 		responseBuilder.WriteString("\r\n")
 
+	case responseTypes.Integer:
+		responseBuilder.WriteString(":")
+		responseBuilder.WriteString(response.Message)
+		responseBuilder.WriteString("\r\n")
+
 	case responseTypes.Error:
 		responseBuilder.WriteString("-")
 		responseBuilder.WriteString(response.Message)
