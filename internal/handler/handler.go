@@ -94,19 +94,25 @@ func (h *Handler) HandleCommand(commandArray []string) Response {
 		return Response{responseTypes.SimpleString, OK}
 
 	case "del":
-		if len(commandArray) != 2 {
+		deletedCount := 0
+
+		if len(commandArray) < 2 {
 			return Response{responseTypes.Error, WRONG_ARGUMENT_COUNT}
 		}
 
-		key := commandArray[1]
+		keys := commandArray[1:len(commandArray)]
 
-		ok := h.store.Del(key)
+		for _, key := range keys {
+			ok := h.store.Del(key)
 
-		if !ok {
-			return Response{responseTypes.Error, KEY_NOT_FOUND}
+			if ok {
+				deletedCount++
+			}
 		}
 
-		return Response{responseTypes.SimpleString, OK}
+		deleted := strconv.Itoa(deletedCount)
+
+		return Response{responseTypes.Integer, deleted}
 
 	default:
 		return Response{responseTypes.Error, INVALID_COMMAND}
